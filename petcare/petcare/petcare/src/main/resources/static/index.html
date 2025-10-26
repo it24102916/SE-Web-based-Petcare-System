@@ -1,0 +1,3339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Paws - Modern Pet Care</title>
+
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary: #667eea;
+        --secondary: #764ba2;
+        --accent: #f093fb;
+        --text: #333;
+        --light: #f8f9fa;
+        --white: #ffffff;
+        --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        overflow-x: hidden;
+    }
+
+    /* Modern Navigation Bar */
+    .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 245, 250, 0.98) 100%);
+        backdrop-filter: blur(20px);
+        z-index: 1000;
+        padding: 0.8rem 0;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+    }
+
+    /* Logo Section */
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .logo-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 0.8rem;
+        color: white;
+        font-size: 1.3rem;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-logo:hover .logo-icon {
+        transform: scale(1.1) rotateY(360deg);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .logo-text {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 0;
+        align-items: center;
+    }
+
+    .nav-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.2rem;
+        border-radius: 0.6rem;
+        font-size: 0.95rem;
+    }
+
+    .nav-link i {
+        font-size: 1rem;
+        color: var(--primary);
+        transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+        color: white;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        transform: translateY(-2px);
+    }
+
+    .nav-link:hover i {
+        color: white;
+        transform: scale(1.1);
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        transition: all 0.3s ease;
+        border-radius: 2px;
+        transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+        width: 60%;
+    }
+
+    /* Auth Buttons Container */
+    .nav-auth {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        margin-left: 1rem;
+    }
+
+    /* Nav Button Base */
+    .nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.3rem;
+        border-radius: 0.8rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-btn i {
+        font-size: 1rem;
+    }
+
+    /* Login Button */
+    .login-btn {
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        background: transparent;
+    }
+
+    .login-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .login-btn:hover::before {
+        left: 100%;
+    }
+
+    .login-btn:hover {
+        background: rgba(102, 126, 234, 0.1);
+        border-color: var(--primary);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+    }
+
+    /* Sign Up Button */
+    .signup-btn {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: 2px solid transparent;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .signup-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .signup-btn:hover::before {
+        left: 100%;
+    }
+
+    .signup-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 0.5rem;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(10px, 10px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* Responsive Navigation */
+    @media (max-width: 768px) {
+        .navbar {
+            padding: 0.6rem 0;
+        }
+
+        .nav-container {
+            height: auto;
+            min-height: 60px;
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 70px;
+            left: -100%;
+            flex-direction: column;
+            background-color: white;
+            width: 100%;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            gap: 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-menu.active {
+            left: 0;
+        }
+
+        .nav-item {
+            width: 100%;
+        }
+
+        .nav-link {
+            width: 100%;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 0;
+        }
+
+        .nav-link::after {
+            bottom: -6px;
+            width: 0;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .nav-auth {
+            position: absolute;
+            top: 70px;
+            right: 0;
+            flex-direction: column;
+            width: calc(100% - 0px);
+            margin-left: 0;
+            gap: 0;
+            background: rgba(245, 245, 250, 0.98);
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+            padding: 1rem 0;
+            display: none;
+        }
+
+        .nav-auth.active {
+            display: flex;
+        }
+
+        .nav-btn {
+            width: 100%;
+            border-radius: 0;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .hamburger {
+            display: flex;
+        }
+
+        .logo-text {
+            display: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .nav-container {
+            padding: 0 1rem;
+        }
+
+        .nav-menu {
+            gap: 0;
+        }
+
+        .nav-link {
+            padding: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-link i {
+            font-size: 0.9rem;
+        }
+
+        .nav-btn {
+            padding: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            font-size: 1.1rem;
+        }
+    }
+
+    /* Active Page Indicator */
+    .nav-link.active {
+        color: white;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .nav-link.active i {
+        color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+    }
+
+    .title-word {
+        display: block;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .title-word-1 { animation-delay: 0.2s; }
+    .title-word-2 { animation-delay: 0.4s; }
+    .title-word-3 { animation-delay: 0.6s; }
+
+    .hero-description {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2rem;
+        animation: fadeInUp 0.8s ease 0.8s forwards;
+        opacity: 0;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        animation: fadeInUp 0.8s ease 1s forwards;
+        opacity: 0;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: var(--white);
+        color: var(--primary);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--white);
+        border: 2px solid var(--white);
+    }
+
+    .btn-secondary:hover {
+        background: var(--white);
+        color: var(--primary);
+    }
+
+    /* Hero Slideshow */
+    .hero-slideshow {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        height: 400px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .slideshow-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        perspective: 1000px;
+    }
+
+    .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    }
+
+    .slide.active {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    }
+
+    .slide.active img {
+        transform: scale(1.05);
+    }
+
+    .slide-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        color: white;
+        padding: 2rem;
+        transform: translateY(20px);
+        transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    }
+
+    .slide.active .slide-content {
+        transform: translateY(0);
+    }
+
+    .slide-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .slide-content p {
+        opacity: 0.9;
+        margin-bottom: 1rem;
+    }
+
+    .slide-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .slide-features span {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .slide-features i {
+        color: #fbbf24;
+    }
+
+    /* Slide Navigation */
+    .slide-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+        color: var(--text);
+    }
+
+    .slide-nav:hover {
+        background: var(--white);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .slide-nav.prev {
+        left: 1rem;
+    }
+
+    .slide-nav.next {
+        right: 1rem;
+    }
+
+    /* Slide Dots */
+    .slide-dots {
+        position: absolute;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.5rem;
+        z-index: 10;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .dot.active {
+        background: var(--white);
+        transform: scale(1.2);
+    }
+
+    .dot:hover {
+        background: var(--white);
+        transform: scale(1.1);
+    }
+
+    /* Service Indicators */
+    .service-indicators {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0.5rem;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: var(--white);
+    }
+
+    .indicator.active {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .indicator:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+    }
+
+    .indicator-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+    .indicator.active .indicator-icon {
+        background: var(--white);
+        color: var(--primary);
+    }
+
+    .indicator span {
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    /* Services Section */
+    .services {
+        padding: 5rem 0;
+        background: var(--light);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--text);
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .service-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: var(--white);
+        font-size: 2rem;
+    }
+
+    .service-hover {
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        opacity: 0.1;
+        transition: left 0.3s ease;
+    }
+
+    .service-card:hover .service-hover {
+        left: 0;
+    }
+
+    /* Features Section - Modern */
+    .features {
+        padding: 6rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .features::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 200%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .features .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Section Header */
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .section-subtitle {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        margin-top: 0.5rem;
+    }
+
+    /* Features Grid - 4 Modern Cards */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    /* Modern Feature Card */
+    .feature-card {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        border-radius: 1.2rem;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+        opacity: 0;
+        transition: all 0.4s ease;
+        z-index: 0;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-12px);
+        border-color: var(--primary);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(240, 147, 251, 0.05) 100%);
+    }
+
+    .feature-card:hover::before {
+        opacity: 1;
+        top: -25%;
+        right: -25%;
+    }
+
+    .feature-card * {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Feature Icon Wrapper */
+    .feature-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon-wrapper {
+        transform: scale(1.1) rotateY(360deg);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .feature-icon-wrapper i {
+        color: white;
+        font-size: 2rem;
+    }
+
+    /* Feature Card Content */
+    .feature-card h3 {
+        color: var(--text-primary);
+        font-size: 1.3rem;
+        margin-bottom: 0.8rem;
+        font-weight: 700;
+    }
+
+    .feature-card p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.2rem;
+    }
+
+    /* Feature Badge */
+    .feature-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-badge {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Features Visual - Floating Icons */
+    .features-visual {
+        margin-top: 4rem;
+        padding: 3rem;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(240, 147, 251, 0.05) 100%);
+        border-radius: 1.5rem;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .floating-icons-container {
+        position: relative;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .floating-icon {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(240, 147, 251, 0.15) 100%);
+        border-radius: 1rem;
+        border: 2px solid var(--primary);
+        animation: float-modern 6s ease-in-out infinite;
+        animation-delay: var(--delay);
+        font-size: 2rem;
+        color: var(--primary);
+    }
+
+    .floating-icon.icon-1 {
+        animation-delay: 0s;
+        left: 10%;
+        top: -30px;
+    }
+
+    .floating-icon.icon-2 {
+        animation-delay: 1.5s;
+        right: 10%;
+        top: 30px;
+    }
+
+    .floating-icon.icon-3 {
+        animation-delay: 1s;
+        left: 20%;
+        bottom: 0;
+    }
+
+    .floating-icon.icon-4 {
+        animation-delay: 2.5s;
+        right: 20%;
+        bottom: 0;
+    }
+
+    /* Floating Animation */
+    @keyframes float-modern {
+        0%, 100% {
+            transform: translateY(0px) scale(1);
+        }
+        25% {
+            transform: translateY(-15px) scale(1.05);
+        }
+        50% {
+            transform: translateY(0px) scale(1);
+        }
+        75% {
+            transform: translateY(-10px) scale(1.02);
+        }
+    }
+
+    /* Modern Footer */
+    .footer {
+        background: linear-gradient(135deg, var(--text) 0%, #2a2a2a 100%);
+        color: var(--white);
+        padding: 4rem 0 0 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 200%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.08) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .footer .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Footer Grid Layout */
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 3rem;
+        padding: 4rem 0 3rem 0;
+    }
+
+    /* Footer Section Base */
+    .footer-section {
+        padding: 0;
+        transition: all 0.3s ease;
+    }
+
+    /* Brand Section */
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .footer-logo i {
+        color: var(--primary);
+        -webkit-text-fill-color: unset;
+    }
+
+    .footer-tagline {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Social Links */
+    .social-links {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .social-link {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(102, 126, 234, 0.15);
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 50%;
+        color: var(--primary);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        font-size: 1rem;
+    }
+
+    .social-link:hover {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-color: var(--primary);
+        color: white;
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Footer Links Section */
+    .footer-links h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+    }
+
+    .footer-links ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer-links a::before {
+        content: '';
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s ease;
+    }
+
+    .footer-links a:hover {
+        color: white;
+    }
+
+    .footer-links a:hover::before {
+        width: 6px;
+    }
+
+    /* Contact Section */
+    .footer-contact h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+    }
+
+    .contact-item {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        align-items: flex-start;
+    }
+
+    .contact-item i {
+        color: var(--primary);
+        font-size: 1.2rem;
+        margin-top: 0.3rem;
+        flex-shrink: 0;
+    }
+
+    .contact-item div {
+        flex: 1;
+    }
+
+    .contact-item .label {
+        color: rgba(102, 126, 234, 0.8);
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+        letter-spacing: 0.5px;
+    }
+
+    .contact-item p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.95rem;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+        border-top: 1px solid rgba(102, 126, 234, 0.2);
+        padding: 2rem 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .footer-divider {
+        height: 2px;
+        background: linear-gradient(90deg,
+        transparent,
+        rgba(102, 126, 234, 0.3) 10%,
+        rgba(102, 126, 234, 0.3) 90%,
+        transparent);
+        margin-bottom: 2rem;
+    }
+
+    .footer-bottom-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .copyright {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .footer-bottom-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .footer-bottom-links a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+    }
+
+    .footer-bottom-links a:hover {
+        color: var(--primary);
+    }
+
+    .footer-bottom-links span {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Decorative Paws */
+    .footer-decoration {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .decoration-paw {
+        position: absolute;
+        font-size: 8rem;
+        color: rgba(102, 126, 234, 0.05);
+        opacity: 0.5;
+    }
+
+    .paw-1 {
+        top: -20px;
+        right: 10%;
+        animation: float-paw 6s ease-in-out infinite;
+    }
+
+    .paw-2 {
+        top: 50%;
+        left: 5%;
+        animation: float-paw 8s ease-in-out infinite reverse;
+        animation-delay: 1s;
+    }
+
+    .paw-3 {
+        bottom: 10%;
+        right: 20%;
+        animation: float-paw 7s ease-in-out infinite;
+        animation-delay: 2s;
+    }
+
+    @keyframes float-paw {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-20px) rotate(5deg);
+        }
+    }
+
+    /* Responsive Footer */
+    @media (max-width: 1024px) {
+        .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-bottom-content {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-bottom-content > * {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer {
+            padding: 2rem 0 0 0;
+        }
+
+        .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 2rem 0 1.5rem 0;
+        }
+
+        .footer-section {
+            text-align: center;
+        }
+
+        .social-links {
+            justify-content: center;
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            justify-content: center;
+        }
+
+        .footer-bottom {
+            padding: 1.5rem 0;
+        }
+
+        .footer-bottom-content {
+            gap: 1rem;
+        }
+
+        .footer-bottom-links {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .decoration-paw {
+            font-size: 5rem;
+        }
+    }
+
+    /* Footer Links */
+    .nav-auth {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+
+    .login-btn, .signup-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.25rem;
+        border-radius: 20px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Login Button - Outline Style */
+    .login-btn {
+        background: transparent;
+        color: var(--text);
+        border-color: #e0e0e0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .login-btn:hover::before {
+        left: 100%;
+    }
+
+    .login-btn:hover {
+        background: var(--light);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+
+    /* Sign Up Button - Solid Gradient */
+    .signup-btn {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--white);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .signup-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .signup-btn:hover::before {
+        left: 100%;
+    }
+
+    .signup-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 4px;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--text);
+        transition: all 0.3s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes wave {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg) translateX(80px) rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg) translateX(80px) rotate(-360deg);
+        }
+    }
+
+    /* Slide Animations */
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(50px) scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+    }
+
+    @keyframes slideOut {
+        from {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: translateX(-50px) scale(0.9);
+        }
+    }
+
+    /* Pulse animation for active indicator */
+    .indicator.active .indicator-icon {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+        }
+        50% {
+            box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .hero-slideshow {
+            max-width: 100%;
+            height: 350px;
+            order: 2;
+        }
+
+        .service-indicators {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .indicator {
+            padding: 0.75rem 0.25rem;
+        }
+
+        .indicator-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+
+        .slide-content {
+            padding: 1.5rem;
+        }
+
+        .slide-content h3 {
+            font-size: 1.3rem;
+        }
+
+        .hero-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .features-content {
+            grid-template-columns: 1fr;
+        }
+
+        .hamburger {
+            display: flex;
+        }
+
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            flex-direction: column;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .nav-auth {
+            flex-direction: column;
+            width: 100%;
+            margin: 1rem 0;
+            gap: 0.75rem;
+        }
+
+        .login-btn, .signup-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-menu {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+
+    /* Reports Section */
+    .reports {
+        padding: 5rem 2rem;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        position: relative;
+    }
+
+    .reports::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120" fill="rgba(255,255,255,0.1)"></path></svg>');
+        background-size: cover;
+        pointer-events: none;
+    }
+
+    .reports .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .reports .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--text);
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 3rem;
+        font-size: 1.1rem;
+    }
+
+    .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .report-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .report-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .report-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .report-card:hover::before {
+        left: 100%;
+    }
+
+    .report-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        flex-shrink: 0;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .report-content {
+        flex: 1;
+    }
+
+    .report-content h4 {
+        font-size: 1rem;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .report-value {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .report-label {
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    .reports-footer {
+        text-align: center;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .reports-footer i {
+        animation: spin 2s linear infinite;
+        margin-right: 0.5rem;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Responsive Reports */
+    @media (max-width: 768px) {
+        .reports {
+            padding: 3rem 1rem;
+        }
+
+        .reports .section-title {
+            font-size: 2rem;
+        }
+
+        .reports-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .report-card {
+            padding: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        .report-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+        }
+
+        .report-value {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .reports {
+            padding: 2rem 1rem;
+        }
+
+        .reports .section-title {
+            font-size: 1.5rem;
+        }
+
+        .report-card {
+            flex-direction: column;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .report-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+
+        .report-value {
+            font-size: 1.8rem;
+        }
+
+        .reports-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .reports-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .reports-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-slideshow {
+            height: 300px;
+        }
+
+        .service-indicators {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .slide-nav {
+            width: 35px;
+            height: 35px;
+        }
+
+        .slide-content {
+            padding: 1rem;
+        }
+
+        .slide-features {
+            gap: 0.3rem;
+        }
+
+        .slide-features span {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+        }
+    }
+
+    /* ===================================
+       MODERN ANIMATION EFFECTS
+       =================================== */
+
+    /* Slide In Left Animation */
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .animate-slide-in-left {
+        animation: slideInLeft 0.5s ease-out forwards;
+        opacity: 0;
+    }
+
+    /* Slide In Right Animation */
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .animate-slide-in-right {
+        animation: slideInRight 0.5s ease-out forwards;
+        opacity: 0;
+    }
+
+    /* Slide In Down Animation */
+    @keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-slide-in-down {
+        animation: slideInDown 0.5s ease-out forwards;
+        opacity: 0;
+    }
+
+    /* Fade In Up Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in-up {
+        animation: fadeInUp 0.5s ease-out forwards;
+        opacity: 0;
+    }
+
+    /* Scale In Animation */
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .animate-scale-in {
+        animation: scaleIn 0.4s ease-out forwards;
+        opacity: 0;
+    }
+
+    /* Flip In Animation */
+    @keyframes flipIn {
+        from {
+            opacity: 0;
+            transform: perspective(400px) rotateY(90deg);
+        }
+        to {
+            opacity: 1;
+            transform: perspective(400px) rotateY(0deg);
+        }
+    }
+
+    .animate-flip-in {
+        animation: flipIn 0.4s ease-out forwards;
+        opacity: 0;
+    }
+
+    /* Highlight Pulse Animation */
+    @keyframes highlightPulse {
+        0%, 100% {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(240, 147, 251, 0.4);
+        }
+        50% {
+            color: #f093fb;
+            text-shadow: 0 0 16px rgba(240, 147, 251, 0.7);
+        }
+    }
+
+    .animate-highlight-pulse {
+        animation: highlightPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Bounce Animation for Indicators */
+    @keyframes indicatorBounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+
+    .indicator-bounce {
+        animation: indicatorBounce 1s ease-in-out infinite;
+    }
+
+    /* Icon Pulse Animation */
+    @keyframes iconPulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.08);
+        }
+    }
+
+    .icon-pulse {
+        animation: iconPulse 1.5s ease-in-out infinite;
+    }
+
+    /* Icon Bounce Animation */
+    @keyframes iconBounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+
+    .icon-bounce {
+        animation: iconBounce 1.2s ease-in-out infinite;
+    }
+
+    /* Button Hover Effect */
+    .btn-hover {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-hover::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: left 0.5s ease;
+        z-index: -1;
+    }
+
+    .btn-hover:hover::before {
+        left: 100%;
+    }
+
+    /* Floating Paw Icons Background Animation */
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+            opacity: 0.1;
+        }
+        50% {
+            transform: translateY(-30px) rotate(10deg);
+            opacity: 0.2;
+        }
+    }
+
+    .animated-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .floating-paw {
+        position: absolute;
+        font-size: 4rem;
+        color: rgba(255, 255, 255, 0.1);
+        animation: float 5s ease-in-out infinite;
+        z-index: 0;
+    }
+
+    .floating-paw:nth-child(2) {
+        animation-delay: 0.5s;
+    }
+
+    .floating-paw:nth-child(3) {
+        animation-delay: 1s;
+    }
+
+    .floating-paw:nth-child(4) {
+        animation-delay: 1.5s;
+    }
+
+    /* Hero Container Position */
+    .hero-container {
+        position: relative;
+        z-index: 10;
+    }
+
+    /* Section Title Animations */
+    .section-title {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        animation: expandWidth 0.8s ease-out 0.3s forwards;
+    }
+
+    @keyframes expandWidth {
+        from {
+            width: 0;
+        }
+        to {
+            width: 60px;
+        }
+    }
+
+    /* Service Card Animations */
+    .service-card {
+        position: relative;
+    }
+
+    .service-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        padding: 2px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .service-card:hover::after {
+        opacity: 1;
+    }
+
+    /* Glow Effect on Hover */
+    .service-card:hover {
+        box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Report Card Animations */
+    .report-card {
+        position: relative;
+    }
+
+    .report-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 15px;
+        padding: 2px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .report-card:hover::after {
+        opacity: 0.5;
+    }
+
+    /* Glow Effect on Hover for Report Card */
+    .report-card:hover {
+        box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Rotating Pet Icons Enhancement */
+    .rotating-pet-icons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+    }
+
+    .rotating-pet-icons i {
+        position: absolute;
+        font-size: 4rem;
+        opacity: 0;
+    }
+
+    @keyframes rotateAndFade {
+        0% {
+            opacity: 0;
+            transform: rotate(0deg) translateY(-80px) scale(0.6);
+        }
+        20% {
+            opacity: 1;
+        }
+        80% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+            transform: rotate(360deg) translateY(-80px) scale(0.6);
+        }
+    }
+
+    .rotating-pet-icons i:nth-child(1) {
+        animation: rotateAndFade 4.5s ease-in-out infinite;
+    }
+
+    .rotating-pet-icons i:nth-child(2) {
+        animation: rotateAndFade 4.5s ease-in-out infinite 1.5s;
+    }
+
+    .rotating-pet-icons i:nth-child(3) {
+        animation: rotateAndFade 4.5s ease-in-out infinite 3s;
+    }
+
+    /* Feature Item Stagger Animation */
+    .feature-item {
+        position: relative;
+    }
+
+    .feature-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        bottom: -0.25rem;
+        transition: width 0.5s ease;
+    }
+
+    .feature-item:hover::before {
+        width: 100%;
+    }
+
+    /* Smooth Scroll Behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Service Indicators Active State Animation */
+    .service-indicators .indicator {
+        position: relative;
+    }
+
+    .service-indicators .indicator.active {
+        animation: indicatorActiveGlow 0.6s ease-out;
+    }
+
+    @keyframes indicatorActiveGlow {
+        0% {
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+        }
+        50% {
+            box-shadow: 0 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+        }
+    }
+
+    /* Spin Animation for Sync Icon */
+    .spin {
+        animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Hero Description Enhancement */
+    .hero-description {
+        position: relative;
+    }
+
+    .hero-description::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 0;
+        background: rgba(255, 255, 255, 0.1);
+        animation: typewriter 3s steps(1, end) forwards;
+        animation-delay: 1s;
+    }
+
+    @keyframes typewriter {
+        from {
+            width: 0;
+        }
+        to {
+            width: 100%;
+        }
+    }
+
+    /* Button Animation on Hover */
+    .btn-primary:active,
+    .btn-secondary:active {
+        animation: buttonClick 0.3s ease-out;
+    }
+
+    @keyframes buttonClick {
+        0% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-5px);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    /* Enhanced Service Card Border Animation */
+    .service-card {
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+        border-color: transparent;
+        background: linear-gradient(var(--white), var(--white)) padding-box,
+        linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+    }
+
+    /* Responsive Features Section */
+    @media (max-width: 1024px) {
+        .features-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            padding: 2rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .features {
+            padding: 4rem 0;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+        }
+
+        .feature-icon-wrapper {
+            width: 70px;
+            height: 70px;
+        }
+
+        .feature-icon-wrapper i {
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+        }
+
+        .features-visual {
+            padding: 2rem;
+        }
+
+        .floating-icons-container {
+            height: 150px;
+        }
+
+        .floating-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+        }
+
+        .animate-slide-in-left,
+        .animate-slide-in-right {
+            animation-duration: 0.6s;
+        }
+
+        .floating-paw {
+            font-size: 2.5rem;
+        }
+
+        .rotating-pet-icons {
+            width: 150px;
+            height: 150px;
+        }
+
+        .rotating-pet-icons i {
+            font-size: 2.5rem;
+        }
+    }
+    /* ===============================
+   ABOUT SECTION STYLING
+   =============================== */
+    .about {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e6ebf5 100%);
+        padding: 5rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    .about-image {
+        position: relative;
+    }
+
+    .about-image img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        transition: transform 1s ease, box-shadow 0.3s ease;
+    }
+
+    .about-image img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 25px 60px rgba(102, 126, 234, 0.3);
+    }
+
+    .about-content {
+        color: var(--text);
+    }
+
+    .about-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .about-text {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 1.5rem;
+    }
+
+    /* About Section Animations */
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .animate-slide-in-left {
+        animation: slideInLeft 1s ease forwards;
+        opacity: 0;
+    }
+
+    .animate-slide-in-right {
+        animation: slideInRight 1s ease forwards;
+        opacity: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .about-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            margin-top: 2rem;
+        }
+    }
+
+</style>
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="nav-logo">
+            <div class="logo-icon">
+                <i class="fas fa-paw"></i>
+            </div>
+            <span class="logo-text">Happy Paws</span>
+        </div>
+
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#home" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#services" class="nav-link">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Services</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#reports" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#about" class="nav-link">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#petshop" class="nav-link">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Pet Shop</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#contact" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Auth Buttons -->
+        <div class="nav-auth">
+            <a href="login.html" class="nav-btn login-btn" onclick="showLoginModal()">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </a>
+            <a href="signup.html" class="nav-btn signup-btn" onclick="showSignupModal()">
+                <i class="fas fa-user-plus"></i>
+                <span>Sign Up</span>
+            </a>
+        </div>
+
+        <!-- Hamburger Menu -->
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="animated-background">
+        <div class="floating-paw" style="left: 10%; top: 20%;">
+            <i class="fas fa-paw"></i>
+        </div>
+        <div class="floating-paw" style="left: 80%; top: 10%;">
+            <i class="fas fa-paw"></i>
+        </div>
+        <div class="floating-paw" style="left: 15%; top: 70%;">
+            <i class="fas fa-paw"></i>
+        </div>
+        <div class="floating-paw" style="left: 85%; top: 60%;">
+            <i class="fas fa-paw"></i>
+        </div>
+    </div>
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title animate-slide-in-left">
+                Premium <span class="highlight animate-highlight-pulse">Pet Care</span> Services
+            </h1>
+            <div class="hero-buttons animate-fade-in-up">
+                <button class="btn-primary btn-hover" onclick="showBookingForm()">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Appointment
+                </button>
+                <button class="btn-secondary btn-hover" onclick="scrollToFeatures()">
+                    <i class="fas fa-info-circle"></i>
+                    Learn More
+                </button>
+            </div>
+
+            <!-- Service Indicators -->
+            <div class="service-indicators animate-fade-in-up">
+                <div class="indicator active indicator-bounce" data-slide="0">
+                    <div class="indicator-icon">
+                        <i class="fas fa-shower"></i>
+                    </div>
+                    <span>Grooming</span>
+                </div>
+                <div class="indicator indicator-bounce" data-slide="1">
+                    <div class="indicator-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <span>Veterinary</span>
+                </div>
+                <div class="indicator indicator-bounce" data-slide="2">
+                    <div class="indicator-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <span>Boarding</span>
+                </div>
+                <div class="indicator indicator-bounce" data-slide="3">
+                    <div class="indicator-icon">
+                        <i class="fas fa-dog"></i>
+                    </div>
+                    <span>Vaccination</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Slideshow -->
+        <div class="hero-slideshow">
+            <div class="slideshow-container">
+                <!-- Slide 1 - Grooming -->
+                <div class="slide active">
+                    <img src="images/Petgrooming.jpg" alt="Pet Grooming Service">
+                    <div class="slide-content">
+                        <h3>Professional Grooming</h3>
+                        <p>Complete grooming services for all breeds</p>
+                        <div class="slide-features">
+                            <span><i class="fas fa-check"></i> Bath & Brush</span>
+                            <span><i class="fas fa-check"></i> Haircut & Styling</span>
+                            <span><i class="fas fa-check"></i> Nail Care</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 - Veterinary -->
+                <div class="slide">
+                    <img src="images/vetanataryCare.jpg" alt = " Veterinary">
+                    <div class="slide-content">
+                        <h3>Veterinary Care</h3>
+                        <p>Comprehensive health checkups</p>
+                        <div class="slide-features">
+                            <span><i class="fas fa-check"></i> Health Checkups</span>
+                            <span><i class="fas fa-check"></i> Vaccinations</span>
+                            <span><i class="fas fa-check"></i> Emergency Care</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 - Boarding -->
+                <div class="slide">
+                    <img src="/images/Bodingpet.jpg.jpg" alt="Pet Boarding">
+                    <div class="slide-content">
+                        <h3>Pet Boarding</h3>
+                        <p>Safe and comfortable stay</p>
+                        <div class="slide-features">
+                            <span><i class="fas fa-check"></i> 24/7 Supervision</span>
+                            <span><i class="fas fa-check"></i> Daily Exercise</span>
+                            <span><i class="fas fa-check"></i> Comfortable Beds</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 - Vaccination -->
+                <div class="slide">
+                    <img src="images/Dogvacsination.jpg">
+                    <div class="slide-content">
+                        <h3>Pet Vaccination</h3>
+                        <p>Vaccination</p>
+                        <div class="slide-features">
+                            <span><i class="fas fa-check"></i> Time and remind</span>
+                            <span><i class="fas fa-check"></i> Best Vaccinations</span>
+                            <span><i class="fas fa-check"></i> Socialization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button class="slide-nav prev" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slide-nav next" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Slide Dots -->
+            <div class="slide-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services">
+    <div class="container">
+        <h2 class="section-title animate-slide-in-down">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card animate-scale-in">
+                <div class="service-icon icon-pulse">
+                    <i class="fas fa-shower"></i>
+                </div>
+                <h3>Grooming</h3>
+                <p>Professional grooming services for all breeds</p>
+                <div class="service-hover"></div>
+            </div>
+
+            <div class="service-card animate-scale-in">
+                <div class="service-icon icon-pulse">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h3>Veterinary Care</h3>
+                <p>Comprehensive health checkups and treatments</p>
+                <div class="service-hover"></div>
+            </div>
+
+            <div class="service-card animate-scale-in">
+                <div class="service-icon icon-pulse">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Boarding</h3>
+                <p>Safe and comfortable boarding facilities</p>
+                <div class="service-hover"></div>
+            </div>
+
+            <div class="service-card animate-scale-in">
+                <div class="service-icon icon-pulse">
+                    <i class="fas fa-dog"></i>
+                </div>
+                <h3>Training</h3>
+                <p>Professional behavior and obedience training</p>
+                <div class="service-hover"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reports Section -->
+<section id="reports" class="reports">
+    <div class="container">
+        <h2 class="section-title animate-slide-in-down">Live Dashboard Reports</h2>
+        <p class="section-subtitle animate-fade-in-up">Real-time statistics from our database</p>
+        <div class="reports-grid">
+            <!-- Total Pets Card -->
+            <div class="report-card animate-flip-in">
+                <div class="report-icon icon-bounce">
+                    <i class="fas fa-dog"></i>
+                </div>
+                <div class="report-content">
+                    <h4>Total Pets</h4>
+                    <p class="report-value" id="totalPets">0</p>
+                    <p class="report-label">Registered Pets</p>
+                </div>
+            </div>
+
+            <!-- Total Appointments Card -->
+            <div class="report-card animate-flip-in">
+                <div class="report-icon icon-bounce">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="report-content">
+                    <h4>Total Appointments</h4>
+                    <p class="report-value" id="totalAppointments">0</p>
+                    <p class="report-label">All Appointments</p>
+                </div>
+            </div>
+
+            <!-- Pending Appointments Card -->
+            <div class="report-card animate-flip-in">
+                <div class="report-icon icon-bounce">
+                    <i class="fas fa-hourglass-end"></i>
+                </div>
+                <div class="report-content">
+                    <h4>Pending Appointments</h4>
+                    <p class="report-value" id="pendingAppointments">0</p>
+                    <p class="report-label">Scheduled</p>
+                </div>
+            </div>
+
+            <!-- Completed Appointments Card -->
+            <div class="report-card animate-flip-in">
+                <div class="report-icon icon-bounce">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="report-content">
+                    <h4>Completed Appointments</h4>
+                    <p class="report-value" id="completedAppointments">0</p>
+                    <p class="report-label">Finished</p>
+                </div>
+            </div>
+
+            <!-- Medical Reports Card -->
+            <div class="report-card animate-flip-in">
+                <div class="report-icon icon-bounce">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="report-content">
+                    <h4>Medical Reports</h4>
+                    <p class="report-value" id="totalMedicalReports">0</p>
+                    <p class="report-label">Health Records</p>
+                </div>
+            </div>
+
+            <!-- Announcements Card -->
+            <div class="report-card animate-flip-in">
+                <div class="report-icon icon-bounce">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <div class="report-content">
+                    <h4>Announcements</h4>
+                    <p class="report-value" id="totalAnnouncements">0</p>
+                    <p class="report-label">Active Announcements</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auto-refresh indicator -->
+        <div class="reports-footer animate-fade-in-up">
+            <p><i class="fas fa-sync-alt spin"></i> Updates automatically every 30 seconds</p>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about">
+    <div class="container about-container">
+        <!-- Image Side -->
+        <div class="about-image animate-slide-in-left">
+            <img src="images/About.jpg" alt="Happy Paws About Image">
+        </div>
+
+        <!-- Text Side -->
+        <div class="about-content animate-slide-in-right">
+            <h2 class="section-title">About Happy Paws</h2>
+            <p class="about-text">
+                At <strong>Happy Paws</strong>, we’re redefining modern pet care with compassion, technology, and expertise.
+                From grooming and medical care to training and boarding, we ensure your pet receives world-class attention.
+                Our dedicated team of veterinarians, groomers, and trainers work together to create a joyful, healthy environment
+                for your furry family members.
+            </p>
+            <p class="about-text">
+                We combine <strong>24/7 monitoring</strong>, <strong>smart appointment systems</strong>, and
+                <strong>real-time dashboards</strong> to deliver the ultimate experience in comfort and safety.
+            </p>
+
+            <button class="btn-primary btn-hover">
+                <i class="fas fa-paw"></i> Learn More
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- Features Section - Modern -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title animate-slide-in-down">Why Choose Happy Paws?</h2>
+            <p class="section-subtitle animate-fade-in-up">Premium pet care with cutting-edge facilities and expert team</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- Feature Card 1 -->
+            <div class="feature-card animate-scale-in">
+                <div class="feature-icon-wrapper">
+                    <i class="fas fa-clock icon-pulse"></i>
+                </div>
+                <h3>24/7 Professional Care</h3>
+                <p>Round-the-clock monitoring and care for your pet's wellbeing</p>
+                <div class="feature-badge">Always Available</div>
+            </div>
+
+            <!-- Feature Card 2 -->
+            <div class="feature-card animate-scale-in">
+                <div class="feature-icon-wrapper">
+                    <i class="fas fa-hospital icon-pulse"></i>
+                </div>
+                <h3>Modern Facilities</h3>
+                <p>State-of-the-art equipment and comfortable environments</p>
+                <div class="feature-badge">Top Quality</div>
+            </div>
+
+            <!-- Feature Card 3 -->
+            <div class="feature-card animate-scale-in">
+                <div class="feature-icon-wrapper">
+                    <i class="fas fa-heartbeat icon-pulse"></i>
+                </div>
+                <h3>Emergency Services</h3>
+                <p>Immediate medical attention for urgent pet health concerns</p>
+                <div class="feature-badge">24/7 Support</div>
+            </div>
+
+            <!-- Feature Card 4 -->
+            <div class="feature-card animate-scale-in">
+                <div class="feature-icon-wrapper">
+                    <i class="fas fa-user-md icon-pulse"></i>
+                </div>
+                <h3>Experienced Staff</h3>
+                <p>Certified professionals with years of pet care expertise</p>
+                <div class="feature-badge">Expert Team</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modern Footer -->
+<footer class="footer">
+    <div class="container">
+        <!-- Footer Grid -->
+        <div class="footer-grid">
+            <!-- Brand Section -->
+            <div class="footer-section footer-brand animate-fade-in-up">
+                <div class="footer-logo">
+                    <i class="fas fa-paw"></i>
+                    <span>Happy Paws</span>
+                </div>
+                <p class="footer-tagline">Modern pet care solutions for your beloved companions.</p>
+
+                <!-- Social Links -->
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links Section -->
+            <div class="footer-section footer-links animate-fade-in-up" style="animation-delay: 0.1s;">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Services Section -->
+            <div class="footer-section footer-links animate-fade-in-up" style="animation-delay: 0.2s;">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Pet Grooming</a></li>
+                    <li><a href="#">Medical Care</a></li>
+                    <li><a href="#">Boarding</a></li>
+                    <li><a href="#">Training</a></li>
+                    <li><a href="#">Pet Shop</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="footer-section footer-contact animate-fade-in-up" style="animation-delay: 0.3s;">
+                <h4>Contact Info</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <p class="label">Location</p>
+                        <p>123 Pet Street, Animal City</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <p class="label">Phone</p>
+                        <p>+94 77 123 4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <p class="label">Email</p>
+                        <p>info@happypaws.lk</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-divider"></div>
+            <div class="footer-bottom-content">
+                <p class="copyright">
+                    <i class="fas fa-copyright"></i> 2025 Happy Paws. All rights reserved.
+                </p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="#">Terms of Service</a>
+                    <span>•</span>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative Background -->
+    <div class="footer-decoration">
+        <div class="decoration-paw paw-1"><i class="fas fa-paw"></i></div>
+        <div class="decoration-paw paw-2"><i class="fas fa-paw"></i></div>
+        <div class="decoration-paw paw-3"><i class="fas fa-paw"></i></div>
+    </div>
+</footer>
+
+<script src="js/scrips.js"></script>
+
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 100) {
+            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+        } else {
+            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            navbar.style.boxShadow = 'none';
+        }
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe service cards
+    document.querySelectorAll('.service-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'all 0.6s ease';
+        observer.observe(card);
+    });
+
+    // Mobile menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+
+    // Form submission handling
+    function showBookingForm() {
+        alert('Booking system will be implemented soon! 🐾');
+    }
+
+    function scrollToFeatures() {
+        document.querySelector('.features').scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+
+
+
+
+
+    // Add some interactive features
+    document.querySelectorAll('.service-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-10px) scale(1.02)';
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // Loading animation
+    window.addEventListener('load', () => {
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+
+        setTimeout(() => {
+            document.body.style.opacity = '1';
+        }, 100);
+    });
+
+    // Slideshow functionality with smooth transitions
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const indicators = document.querySelectorAll('.indicator');
+    let slideInterval;
+    let isTransitioning = false;
+
+    function showSlide(n) {
+        if (isTransitioning) return;
+
+        isTransitioning = true;
+
+        // Remove active class from all slides
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+            slide.style.transition = 'all 1.2s ease'; // Slower transition
+        });
+
+        dots.forEach(dot => dot.classList.remove('active'));
+        indicators.forEach(indicator => indicator.classList.remove('active'));
+
+        // Calculate new slide index
+        currentSlide = (n + slides.length) % slides.length;
+
+        // Add active class to current slide with a small delay for smoothness
+        setTimeout(() => {
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+
+            // Reset the flag after transition completes
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 1200);
+        }, 50);
+    }
+
+    function changeSlide(n) {
+        showSlide(currentSlide + n);
+        resetSlideInterval();
+    }
+
+    function goToSlide(n) {
+        showSlide(n);
+        resetSlideInterval();
+    }
+
+    function resetSlideInterval() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+            changeSlide(1);
+        }, 6000); // Change slide every 6 seconds (increased from 5)
+    }
+
+    // Initialize slideshow
+    function initSlideshow() {
+        // Add click events to dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        // Add click events to indicators
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => goToSlide(index));
+        });
+
+        // Start automatic slideshow
+        resetSlideInterval();
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+    }
+
+    // Add hover pause functionality
+    function addSlideHoverEffects() {
+        const slideshow = document.querySelector('.hero-slideshow');
+
+        slideshow.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        slideshow.addEventListener('mouseleave', () => {
+            resetSlideInterval();
+        });
+    }
+
+    // Add touch swipe support for mobile
+    function addTouchSupport() {
+        const slideshow = document.querySelector('.slideshow-container');
+        let startX = 0;
+        let endX = 0;
+
+        slideshow.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        slideshow.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+
+            if (startX - endX > swipeThreshold) {
+                // Swipe left - next slide
+                changeSlide(1);
+            } else if (endX - startX > swipeThreshold) {
+                // Swipe right - previous slide
+                changeSlide(-1);
+            }
+        }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        initSlideshow();
+        addSlideHoverEffects();
+        addTouchSupport();
+    });
+
+    console.log('🐕 Happy Paws Pet Care System Loaded Successfully!');
+
+    // Function to fetch and update reports
+    async function updateDashboardReports() {
+        try {
+            const response = await fetch('/api/reports/dashboard');
+            if (!response.ok) {
+                console.error('Failed to fetch reports:', response.statusText);
+                return;
+            }
+
+            const data = await response.json();
+
+            // Update DOM with fetched data
+            document.getElementById('totalPets').textContent = data.totalPets;
+            document.getElementById('totalAppointments').textContent = data.totalAppointments;
+            document.getElementById('pendingAppointments').textContent = data.pendingAppointments;
+            document.getElementById('completedAppointments').textContent = data.completedAppointments;
+            document.getElementById('totalMedicalReports').textContent = data.totalMedicalReports;
+            document.getElementById('totalAnnouncements').textContent = data.totalAnnouncements;
+
+            console.log('Dashboard reports updated successfully:', data);
+        } catch (error) {
+            console.error('Error fetching dashboard reports:', error);
+        }
+    }
+
+    // Initial load when page loads
+    window.addEventListener('load', function() {
+        updateDashboardReports();
+
+        // Refresh reports every 30 seconds for real-time updates
+        setInterval(updateDashboardReports, 30000);
+    });
+
+    // Alternative: If you want to refresh immediately after page loads with slight delay
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(updateDashboardReports, 500);
+    });
+    const animatedElements = document.querySelectorAll('.animate-slide-in-left, .animate-slide-in-right');
+
+    // Function to trigger animations when elements appear in viewport
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animationPlayState = 'running';
+                entry.target.style.opacity = '1';
+                observer.unobserve(entry.target); // run only once
+            }
+        });
+    }, { threshold: 0.2 }); // trigger when 20% visible
+
+    // Initially pause animations
+    animatedElements.forEach(el => {
+        el.style.animationPlayState = 'paused';
+        observer.observe(el);
+    });
+
+</script>
+
+</body>
+</html>
